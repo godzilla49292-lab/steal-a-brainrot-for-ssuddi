@@ -1,0 +1,75 @@
+local Rayfield = loadstring(game:HttpGet('https://sirius.menu/rayfield'))()
+local Players = game:GetService("Players")
+local LocalPlayer = Players.LocalPlayer
+
+-- ดึงข้อมูลเตรียมไว้
+local Username = LocalPlayer.Name
+local DisplayName = LocalPlayer.DisplayName
+local UserId = LocalPlayer.UserId
+local AccountAge = LocalPlayer.AccountAge
+
+-- 1. สร้าง Window แค่ "ครั้งเดียว" และแก้ชื่อโดยตรงที่นี่
+local Window = Rayfield:CreateWindow({
+   Name = "Escape Tsunami for Brainrots",
+   LoadingTitle = "Rayfield Interface Suite",
+   LoadingSubtitle = "by Paper_Xz047", -- แก้ตรงนี้ที่เดียวจบ
+   ConfigurationSaving = {
+      Enabled = true,
+      FolderName = "BrainrotTsunami",
+      FileName = "Config"
+   },
+   KeySystem = false,
+})
+
+-- 2. สร้างหน้า Profile (Tab แรก)
+local ProfileTab = Window:CreateTab("Profile", 4483362458)
+ProfileTab:CreateSection("👤 ข้อมูลผู้ใช้งาน")
+ProfileTab:CreateLabel("ยินดีต้อนรับ: " .. DisplayName .. " (@" .. Username .. ")")
+ProfileTab:CreateParagraph({
+    Title = "Player Info", 
+    Content = "User ID: " .. UserId .. "\nAccount Age: " .. AccountAge .. " วัน"
+})
+
+-- 3. สร้างหน้า Main (Tab ที่สองสำหรับโกง)
+local MainTab = Window:CreateTab("Main", 4483362458)
+
+-- สร้างหมวดหมู่ฟังก์ชันหลัก
+local MainSection = MainTab:CreateSection("🚀 ฟังก์ชันหลัก")
+
+MainTab:CreateButton({
+   Name = "Speed Hack (100)",
+   Callback = function()
+       if LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("Humanoid") then
+           LocalPlayer.Character.Humanoid.WalkSpeed = 100
+       end
+   end,
+})
+
+-- [[ เพิ่ม Infinite Jump ในหมวดหมู่เดียวกัน ]]
+local InfiniteJumpEnabled = false
+MainTab:CreateToggle({
+   Name = "Infinite Jump",
+   CurrentValue = false,
+   Flag = "InfJump", 
+   Callback = function(Value)
+      InfiniteJumpEnabled = Value
+   end,
+})
+
+-- ระบบ Infinite Jump ทำงานเบื้องหลัง
+game:GetService("UserInputService").JumpRequest:Connect(function()
+   if InfiniteJumpEnabled then
+       local Character = LocalPlayer.Character
+       if Character and Character:FindFirstChild("Humanoid") then
+           Character.Humanoid:ChangeState("Jumping")
+       end
+   end
+end)
+
+-- 4. แจ้งเตือนเมื่อรันเสร็จ
+Rayfield:Notify({
+   Title = "Success!",
+   Content = "สวัสดี " .. DisplayName .. " สคริปต์โหลดเสร็จแล้ว",
+   Duration = 5,
+   Image = "rbxthumb://type=AvatarHeadShot&id=" .. UserId .. "&w=150&h=150",
+})
